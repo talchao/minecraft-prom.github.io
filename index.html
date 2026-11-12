@@ -140,15 +140,15 @@
         const now = new Date()
         const timeSpan = eventDay - now
 
-        if (now.getDate() > eventDay.getDate()) {
+        if (timeSpan < 0 && now.getUTCDate() === eventDay.getUTCDate()) {
           clearInterval(interval)
-          document.getElementById("timer").innerHTML = "<h2>Stay tuned for next event</h2>"
+          document.getElementById("timer").innerHTML = "<h2>Homecoming has started!</h2>"
           return
         }
 
-        if (timeSpan < 0) {
+        if (now.getTime() > eventDay.getTime()) {
           clearInterval(interval)
-          document.getElementById("timer").innerHTML = "<h2>Homecoming has started!</h2>"
+          document.getElementById("timer").innerHTML = "<h2>Stay tuned for next event</h2>"
           return
         }
 
